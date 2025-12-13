@@ -52,7 +52,7 @@ public class NotesApp {
 
 
             if (!Validators.isMenuChoiceValid(choice)) {
-                ui.println("Invalid option. Please choose 1–4.");
+                ui.println("Invalid option. Please choose 1 - 4.");
                 continue;
             }
 
@@ -71,7 +71,7 @@ public class NotesApp {
                     ui.println("Bye!");
                     return;
                 default:
-                    ui.println("Invalid option. Please choose 1–4.");
+                    ui.println("Invalid option. Please choose 1 - 4.");
             }
         }
     }
