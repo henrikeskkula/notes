@@ -107,7 +107,7 @@ public class NotesApp {
     private void addNote() {
         ui.println("");
         ui.println("Enter the note:");
-        ui.print("> ");
+        ui.print("$> ");
         String text = ui.readLine();
 
         
@@ -143,7 +143,7 @@ public class NotesApp {
             ui.println(Formatter.formatId3(oneBased) + " - " + notes.get(i));
         }
 
-        ui.print("> ");
+        ui.print("$> ");
         String input = ui.readLine();
 
         if (!Validators.isDeleteInputValid(input)) {
