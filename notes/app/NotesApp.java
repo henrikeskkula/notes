@@ -4,6 +4,7 @@ import notes.service.NotesService;
 import notes.ui.ConsoleUI;
 import notes.ui.MenuPrinter;
 import notes.util.Formatter;
+import notes.util.Validators;
 
 import java.util.List;
 
@@ -37,6 +38,13 @@ public class NotesApp {
         while (true) {
             MenuPrinter.printMenu();
             String choice = ui.readLine();
+
+
+            if (!Validators.isMenuChoiceValid(choice)) {
+                ui.println("Invalid option. Please choose 1–4.");
+                continue;
+            }
+
 
             switch (choice) {
                 case "1":
@@ -81,7 +89,12 @@ public class NotesApp {
         ui.print("> ");
         String text = ui.readLine();
 
-        // Validation will be added in the next commit.
+        
+        if (!Validators.isNoteTextValid(text)) {
+            ui.println("Invalid note. Please enter a non-empty single-line note (max 200 chars).");
+            ui.println("---");
+            return;
+        }
         service.addNote(text);
 
         ui.println("");
@@ -109,14 +122,26 @@ public class NotesApp {
         ui.print("> ");
         String input = ui.readLine();
 
-        // Validation will be added in the next commit.
-        if ("0".equals(input) || "000".equals(input)) {
+        if (!Validators.isDeleteInputValid(input)) {
+            ui.println("Invalid input. Enter 0 to cancel or a note number like 001.");
+            ui.println("---");
+            return;
+        }
+
+        int number = Validators.parseDeleteNumberOrZero(input);
+
+        if (number == 0) {
             ui.println("Cancelled.");
             ui.println("---");
             return;
         }
 
-        int number = Integer.parseInt(input); // safe later via Validators
+        if (number < 1 || number > service.size()) {
+            ui.println("Invalid note number. Choose between 001 and " + Formatter.formatId3(service.size()) + ".");
+            ui.println("---");
+            return;
+        }
+
         String deleted = service.deleteNoteByNumber(number);
 
         ui.println("");
