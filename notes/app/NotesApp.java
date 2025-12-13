@@ -8,6 +8,10 @@ import notes.util.Validators;
 
 import java.util.List;
 
+import notes.storage.NotesRepository;
+import java.io.IOException;
+
+
 /**
  * NotesApp controls the CLI flow:
  * - prints menu
@@ -22,18 +26,25 @@ public class NotesApp {
     private final String collectionRaw;
     private final String collectionPretty;
 
+    private final NotesRepository repository;
+
     private final ConsoleUI ui = new ConsoleUI();
     private final NotesService service = new NotesService();
 
-    public NotesApp(String collection) {
+    
+
+    public NotesApp(String collection, NotesRepository repository) {
         this.collectionRaw = collection;
         this.collectionPretty = Formatter.prettifyCollection(collection);
+        this.repository = repository;
     }
 
     public void run() {
         ui.println("Welcome to the notes tool!");
         ui.println("");
         ui.println("Collection: " + collectionPretty);
+
+        loadFromStorage();
 
         while (true) {
             MenuPrinter.printMenu();
@@ -63,6 +74,16 @@ public class NotesApp {
                     ui.println("Invalid option. Please choose 1–4.");
             }
         }
+    }
+    
+    private void loadFromStorage() {
+    try {
+        service.setNotes(repository.load(collectionRaw));
+    } catch (IOException e) {
+        ui.println("Error: could not load collection from storage. Starting with empty notes.");
+        ui.println("---");
+        service.setNotes(null);
+    }
     }
 
     private void showNotes() {
@@ -96,11 +117,14 @@ public class NotesApp {
             return;
         }
         service.addNote(text);
+        saveToStorage();
+        
 
         ui.println("");
         ui.println("\"" + text + "\" added to " + collectionPretty);
         ui.println("---");
     }
+    
 
     private void deleteNote() {
         ui.println("");
@@ -143,9 +167,19 @@ public class NotesApp {
         }
 
         String deleted = service.deleteNoteByNumber(number);
+        saveToStorage();
 
         ui.println("");
         ui.println("\"" + deleted + "\" deleted from " + collectionPretty);
         ui.println("---");
     }
+
+    private void saveToStorage() {
+    try {
+        repository.save(collectionRaw, service.getNotes());
+    } catch (IOException e) {
+        ui.println("Error: could not save notes to storage. Your change may not persist.");
+        ui.println("---");
+    }
+}
 }
