@@ -7,7 +7,7 @@ import notes.util.Args;
 
 import java.nio.file.Paths;
 
-public class Main {
+public class Notes {
 
     public static void main(String[] args) {
         if (Args.shouldShowHelp(args)) {
