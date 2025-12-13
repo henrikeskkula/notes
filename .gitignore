@@ -1,5 +1,7 @@
 build/
 out/
 *.class
+data/
 .idea/
 .vscode/
+
