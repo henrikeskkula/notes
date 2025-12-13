@@ -1,4 +1,4 @@
-package ee.notes.app;
+package notes.app;
 
 public class NotesApp {
 
