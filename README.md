@@ -12,7 +12,7 @@ This program allows users to view, add, and delete single-line notes using an in
 
 ## Requirements
 
-* Java JDK 8 or higher
+- Java JDK 8 or higher
 
 ---
 
@@ -59,15 +59,15 @@ Usage: java Notes.java [COLLECTION]
 
 ## Data Storage
 
-* Each collection is stored in its own text file
-* Files are created automatically if they do not exist
+- Each collection is stored in its own text file
+- Files are created automatically if they do not exist
 
 ---
 
 ## Contributors
 
-* Henri Keskküla
-* Juhan Suits
+- Henri Keskküla
+- Juhan Suits
 
 ---
 
