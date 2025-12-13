@@ -10,6 +10,6 @@ public class MenuPrinter {
         System.out.println("2. Add a note");
         System.out.println("3. Delete a note");
         System.out.println("4. Exit");
-        System.out.print("> ");
+        System.out.print("$> ");
     }
 }
